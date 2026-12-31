@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SUPERCAR RACING — 3D Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#070709] text-white antialiased overflow-x-hidden selection:bg-red-500 selection:text-white">
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070709] transition-opacity duration-700">
+    <div class="relative flex flex-col items-center gap-5 px-6 text-center">
+      <div class="flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-red-500 animate-ping"></span>
+        <span class="font-display text-2xl sm:text-3xl font-bold tracking-[0.22em] text-white">
+          SUPERCAR RACING
+        </span>
+      </div>
+      <div class="w-64 h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="loading-bar" class="h-full w-1/5 bg-gradient-to-r from-red-500 to-orange-500 rounded-full transition-all duration-300"></div>
+      </div>
+      <p id="loading-text" class="text-xs sm:text-sm uppercase tracking-[0.25em] text-zinc-400">
+        Loading 3D Experience...
+      </p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto rounded-2xl bg-zinc-950/75 backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center font-display font-bold text-sm text-white shadow-lg shadow-red-500/20">
+          SR
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-bold text-sm sm:text-base tracking-wider">SUPERCAR RACING</span>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-emerald-400 mt-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            LIVE RACE
+          </span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#racing" class="hover:text-white transition-colors">Racing</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+      </div>
+
+      <span id="phase-badge" class="px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-500/15 text-red-400 border border-red-500/25">
+        Scene 01 · Start
+      </span>
+    </nav>
+  </header>
+
+  <!-- MAIN HERO & 3D RACING ARENA -->
+  <main id="home" class="pt-24 sm:pt-28 pb-16 px-4 sm:px-8 max-w-7xl mx-auto">
+    <section class="text-center mb-6 sm:mb-8">
+      <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+        BUILT TO RACE. BORN TO WIN.
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
+        Two machines. One track. Endless competition.
+      </p>
+    </section>
+
+    <!-- 3D CANVAS CONTAINER -->
+    <section id="racing" class="relative w-full rounded-3xl overflow-hidden border border-white/10 bg-[#0b0d10] shadow-2xl shadow-black/60">
+      <div id="canvas-wrapper" class="relative w-full h-[54vh] min-h-[340px] max-h-[640px] touch-none">
+        <canvas id="race-canvas" class="w-full h-full block"></canvas>
+
+        <!-- Subtle vignette overlay -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25"></div>
+
+        <!-- LIVE COLLISION FLASH -->
+        <div id="impact-flash" class="pointer-events-none absolute inset-0 bg-orange-500/0 transition-colors duration-150"></div>
+
+        <!-- PLAYER INFO CARDS (OVERLAY ON DESKTOP, STACKED ON SMALL MOBILE) -->
+        <div class="absolute top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 flex flex-col sm:flex-row justify-between gap-2.5 pointer-events-none">
+          <!-- Player 01: Red -->
+          <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-3 min-w-[210px]">
+            <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.85)] shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-xs font-bold tracking-wide text-white">RED SUPERCAR</span>
+                <span class="text-[10px] font-semibold text-zinc-400">PLAYER 01</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] mt-0.5">
+                <span id="p1-status" class="font-semibold text-emerald-400">STATUS: RACING</span>
+                <span id="p1-speed" class="font-mono text-zinc-200">240 KM/H</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Player 02: Orange -->
+          <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-3 min-w-[210px]">
+            <span class="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.85)] shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-xs font-bold tracking-wide text-white">ORANGE SUPERCAR</span>
+                <span class="text-[10px] font-semibold text-zinc-400">PLAYER 02</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] mt-0.5">
+                <span id="p2-status" class="font-semibold text-emerald-400">STATUS: RACING</span>
+                <span id="p2-speed" class="font-mono text-zinc-200">238 KM/H</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM CONTROLS -->
+        <div class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-center sm:justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="btn-play-pause" type="button" class="control-btn">
+              <span id="play-pause-icon">⏸</span>
+              <span id="play-pause-label">Pause</span>
+            </button>
+            <button id="btn-restart" type="button" class="control-btn">
+              <span>↻</span>
+              <span>Restart Race</span>
+            </button>
+            <button id="btn-sound" type="button" class="control-btn">
+              <span id="sound-icon">🔇</span>
+              <span id="sound-label">Sound Off</span>
+            </button>
+            <button id="btn-fullscreen" type="button" class="control-btn">
+              <span>⛶</span>
+              <span class="hidden sm:inline">Fullscreen</span>
+            </button>
+          </div>
+          <span id="fps-hint" class="hidden md:inline-block text-[11px] font-mono text-zinc-300/80 bg-black/40 backdrop-blur px-3 py-1.5 rounded-full border border-white/10">
+            WebGL · 3D Cinematic Camera
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / TELEMETRY INFO -->
+    <section id="about" class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-2xl bg-zinc-950/70 border border-white/10 p-5">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-red-400 mb-1">01 · Rendering</p>
+        <h2 class="font-display font-bold text-lg mb-1.5">Real-Time Three.js 3D</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Physically based clearcoat paint, dynamic shadows, spinning alloy wheels, and glowing LED lighting built natively in WebGL.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-zinc-950/70 border border-white/10 p-5">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-orange-400 mb-1">02 · Sequence</p>
+        <h2 class="font-display font-bold text-lg mb-1.5">5-Scene Racing Loop</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Smooth race start, high-speed side-by-side duel, cinematic collision &amp; spin-out, track recovery, and endless replay.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-zinc-950/70 border border-white/10 p-5">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400 mb-1">03 · Performance</p>
+        <h2 class="font-display font-bold text-lg mb-1.5">Adaptive &amp; Responsive</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Automatically scales pixel ratio and camera framing across Android, iPhone, tablets, and desktop monitors.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+    SUPERCAR RACING · Built with Three.js, WebGL, Vite &amp; Tailwind CSS
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
